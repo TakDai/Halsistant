@@ -41,6 +41,7 @@ jobs:
           MOT_DE_PASSE: ${{ secrets.CLE_ANDROID_MOT_DE_PASSE }}
           VERSION: ${{ github.ref_name }}
         run: |
+          if gh release view "$VERSION" > /dev/null 2>&1; then echo "La release $VERSION existe déjà."; exit 0; fi
           cp app/build/outputs/apk/release/app-release-unsigned.apk non-signe.apk
           if [ -z "$CLE" ]; then
             gh release create "$VERSION" non-signe.apk --draft --verify-tag --title "Halsistant ${VERSION#v}" --notes "À signer avant de publier."
