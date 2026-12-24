@@ -5,7 +5,7 @@ jobs:
   essai:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy: { fail-fast: false, matrix: { include: [ {api: 26, cible: default}, {api: 36, cible: google_apis} ] } }
+    strategy: { fail-fast: false, matrix: { include: [ {api: 29, cible: google_apis}, {api: 36, cible: google_apis} ] } }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
