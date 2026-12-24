@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/racine"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/papier">
+
+    <WebView
+        android:id="@+id/page"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <ProgressBar
+        android:id="@+id/attente"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="center"
+        android:indeterminateTint="@color/encre"
+        android:visibility="gone" />
+
+    <!-- Première ouverture, ou panne : le même écran, avec ou sans le champ d'adresse. -->
+    <ScrollView
+        android:id="@+id/message"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/papier"
+        android:fillViewport="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <ImageView
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_marginStart="-8dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/oeil_seul" />
+
+            <TextView
+                android:id="@+id/titre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityHeading="true"
+                android:textColor="@color/encre"
+                android:textSize="32sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/texte"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="16dp"
+                android:accessibilityLiveRegion="polite"
+                android:textColor="@color/discret"
+                android:textSize="18sp" />
+
+            <EditText
+                android:id="@+id/adresse"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints="url"
+                android:background="@drawable/champ"
+                android:hint="@string/adresse_exemple"
+                android:imeOptions="actionGo"
+                android:inputType="textUri"
+                android:minHeight="54dp"
+                android:paddingHorizontal="20dp"
+                android:textColor="@color/encre"
+                android:textColorHint="@color/discret"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/principal"
+                style="@style/Bouton.Principal" />
+
+            <Button
+                android:id="@+id/second"
+                style="@style/Bouton"
+                android:text="@string/panne_adresse" />
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

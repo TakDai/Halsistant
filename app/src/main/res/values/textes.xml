@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nom">Halsistant</string>
+
+    <string name="adresse_titre">Où est ta maison ?</string>
+    <string name="adresse_texte">Écris l\'adresse de ton panneau. Elle reste sur ce téléphone.</string>
+    <string name="adresse_exemple">maison.exemple.fr/hub</string>
+    <string name="adresse_ouvrir">Ouvrir</string>
+    <string name="adresse_refusee">Adresse illisible. Il faut une adresse en https, comme maison.exemple.fr/hub.</string>
+
+    <string name="panne_titre">Ta maison ne répond pas</string>
+    <string name="panne_reseau">Vérifie la connexion du téléphone, puis réessaie.</string>
+    <string name="panne_certificat">Le certificat du site n\'est pas valable. Par sécurité, la page reste fermée.</string>
+    <string name="panne_reessayer">Réessayer</string>
+    <string name="panne_adresse">Changer d\'adresse</string>
+
+    <string name="dictee_question">Que veux-tu faire ?</string>
+    <string name="dictee_absente">Ce téléphone n\'a pas de dictée vocale.</string>
+    <string name="lien_impossible">Aucune application pour ouvrir ce lien.</string>
+
+    <string name="raccourci_maison">Maison</string>
+    <string name="raccourci_cameras">Caméras</string>
+    <string name="raccourci_projets">Projets</string>
+    <string name="raccourci_parler">Parler</string>
+</resources>

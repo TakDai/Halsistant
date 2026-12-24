@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Halsistant" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/papier</item>
+        <item name="android:colorBackground">@color/papier</item>
+        <item name="android:colorPrimary">@color/papier</item>
+        <item name="android:colorAccent">@color/encre</item>
+        <item name="android:statusBarColor">@color/papier</item>
+        <item name="android:navigationBarColor">@color/papier</item>
+        <item name="android:fontFamily">@font/glacial</item>
+        <item name="android:textColorPrimary">@color/encre</item>
+        <item name="android:textColorSecondary">@color/discret</item>
+    </style>
+
+    <style name="Bouton" parent="android:Widget.Material.Button.Borderless">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">54dp</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textColor">@color/encre</item>
+        <item name="android:background">@drawable/bouton</item>
+    </style>
+
+    <style name="Bouton.Principal">
+        <item name="android:textColor">@color/papier</item>
+        <item name="android:background">@drawable/bouton_principal</item>
+    </style>
+</resources>

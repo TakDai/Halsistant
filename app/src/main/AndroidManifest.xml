@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Pour ouvrir la dictée du téléphone : le micro reste à elle, l'application n'y a pas accès. -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/sauvegarde"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/icone"
+        android:label="@string/nom"
+        android:networkSecurityConfig="@xml/reseau"
+        android:supportsRtl="false"
+        android:theme="@style/Theme.Halsistant">
+
+        <activity
+            android:name=".Accueil"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/raccourcis" />
+        </activity>
+    </application>
+</manifest>

@@ -1,0 +1,52 @@
+name: Application Android
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write # pour préparer la release d'une version
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Tests, vérifications et construction
+        run: ./gradlew --no-daemon testReleaseUnitTest lintRelease assembleRelease
+
+      # Avec la clé dans les secrets du dépôt, la release sort signée et publiée.
+      # Sans elle, l'APK attend dans un brouillon : personne ne peut installer une version non signée.
+      - name: Préparer la release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLE: ${{ secrets.CLE_ANDROID }}
+          MOT_DE_PASSE: ${{ secrets.CLE_ANDROID_MOT_DE_PASSE }}
+          VERSION: ${{ github.ref_name }}
+        run: |
+          cp app/build/outputs/apk/release/app-release-unsigned.apk non-signe.apk
+          if [ -z "$CLE" ]; then
+            gh release create "$VERSION" non-signe.apk --draft --verify-tag --title "Halsistant ${VERSION#v}" --notes "À signer avant de publier."
+            exit 0
+          fi
+          printf %s "$CLE" | base64 -d > "$RUNNER_TEMP/cle.p12"
+          outils=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          apk="Halsistant-${VERSION#v}.apk"
+          "$outils/zipalign" -P 16 -f 4 non-signe.apk "$apk"
+          "$outils/apksigner" sign --ks "$RUNNER_TEMP/cle.p12" --ks-pass env:MOT_DE_PASSE "$apk"
+          rm "$RUNNER_TEMP/cle.p12"
+          "$outils/apksigner" verify --print-certs "$apk"
+          gh release create "$VERSION" "$apk" --verify-tag --generate-notes --title "Halsistant ${VERSION#v}"

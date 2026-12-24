@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Charte Seeworld, thème de nuit. -->
+<resources>
+    <color name="papier">#0E0E10</color>
+    <color name="surface">#17171A</color>
+    <color name="encre">#F4F4F5</color>
+    <color name="discret">#A6A6AD</color>
+    <color name="trait">#77777E</color>
+</resources>

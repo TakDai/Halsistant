@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Version d'une seule couleur, pour les icônes assorties au fond d'écran. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <group
+        android:pivotX="50"
+        android:pivotY="50"
+        android:scaleX="0.56"
+        android:scaleY="0.56">
+        <path
+            android:fillColor="@color/encre"
+            android:fillType="evenOdd"
+            android:pathData="M4,50C21,18 79,18 96,50C79,82 21,82 4,50ZM9.5,50C25,23 75,23 90.5,50C75,77 25,77 9.5,50Z" />
+        <path
+            android:fillColor="@color/encre"
+            android:pathData="M39,50a11,11 0,1 0,22 0a11,11 0,1 0,-22 0" />
+    </group>
+</vector>

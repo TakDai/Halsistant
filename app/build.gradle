@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace = 'fr.tombigot.halsistant'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = 'fr.tombigot.halsistant'
+        minSdk = 26
+        targetSdk = 36
+        // Android refuse une mise à jour dont le code n'augmente pas.
+        versionCode = 1
+        versionName = '1.0.0'
+    }
+    buildFeatures {
+        buildConfig = true
+    }
+    buildTypes {
+        release {
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    lint {
+        warningsAsErrors = true
+        // Attributs ignorés par les vieux Android, et avis de version plus récente : rien à corriger.
+        disable += ['UnusedAttribute', 'GradleDependency', 'AndroidGradlePluginVersion', 'OldTargetApi']
+    }
+    // Le bloc des dépendances est chiffré pour Google Play : inutile ici, et il change à chaque construction.
+    dependenciesInfo {
+        includeInApk = false
+    }
+}
+
+// L'application elle-même n'a aucune dépendance : seulement Android.
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}

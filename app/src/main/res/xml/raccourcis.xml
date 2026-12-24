@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Appui long sur l'icône. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="maison"
+        android:enabled="true"
+        android:icon="@drawable/raccourci_maison"
+        android:shortcutShortLabel="@string/raccourci_maison">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="fr.tombigot.halsistant.Accueil"
+            android:targetPackage="fr.tombigot.halsistant">
+            <extra
+                android:name="ecran"
+                android:value="maison" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="cameras"
+        android:enabled="true"
+        android:icon="@drawable/raccourci_cameras"
+        android:shortcutShortLabel="@string/raccourci_cameras">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="fr.tombigot.halsistant.Accueil"
+            android:targetPackage="fr.tombigot.halsistant">
+            <extra
+                android:name="ecran"
+                android:value="cameras" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="projets"
+        android:enabled="true"
+        android:icon="@drawable/raccourci_projets"
+        android:shortcutShortLabel="@string/raccourci_projets">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="fr.tombigot.halsistant.Accueil"
+            android:targetPackage="fr.tombigot.halsistant">
+            <extra
+                android:name="ecran"
+                android:value="projets" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="parler"
+        android:enabled="true"
+        android:icon="@drawable/raccourci_micro"
+        android:shortcutShortLabel="@string/raccourci_parler">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="fr.tombigot.halsistant.Accueil"
+            android:targetPackage="fr.tombigot.halsistant">
+            <extra
+                android:name="ecran"
+                android:value="parler" />
+        </intent>
+    </shortcut>
+</shortcuts>
