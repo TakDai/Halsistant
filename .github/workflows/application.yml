@@ -27,6 +27,10 @@ jobs:
       - name: Tests, vérifications et construction
         run: ./gradlew --no-daemon testReleaseUnitTest lintRelease assembleRelease
 
+      - name: Montrer tout ce que la vérification a trouvé
+        if: failure()
+        run: cat app/build/intermediates/lint_intermediate_text_report/release/*/lint-results-release.txt || true
+
       # Avec la clé dans les secrets du dépôt, la release sort signée et publiée.
       # Sans elle, l'APK attend dans un brouillon : personne ne peut installer une version non signée.
       - name: Préparer la release
