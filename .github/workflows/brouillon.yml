@@ -1,0 +1,18 @@
+name: APK à signer
+on: { push: { branches: [essai-ecran] } }
+permissions: { contents: write }
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: ./gradlew --no-daemon testReleaseUnitTest lintRelease assembleRelease
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cp app/build/outputs/apk/release/app-release-unsigned.apk non-signe.apk
+          git rev-parse HEAD > commit.txt; sha256sum non-signe.apk
+          gh release create "essai-apk-${{ github.run_id }}" non-signe.apk commit.txt --draft --title "APK à signer" --notes essai --target main
