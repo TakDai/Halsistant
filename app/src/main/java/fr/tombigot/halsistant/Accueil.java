@@ -223,7 +223,8 @@ public final class Accueil extends Activity {
     // ---------- Vie de la fenêtre ----------
 
     @Override
-    @SuppressWarnings("deprecation") // encore appelé avant Android 13
+    @SuppressLint("GestureBackNavigation") // seulement avant Android 13 ; ensuite, c'est le rappel posé dans onCreate
+    @SuppressWarnings("deprecation")
     public void onBackPressed() {
         reculer();
     }
