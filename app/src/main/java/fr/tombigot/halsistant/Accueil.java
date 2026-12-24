@@ -71,10 +71,10 @@ public final class Accueil extends Activity {
         principal = findViewById(R.id.principal);
         second = findViewById(R.id.second);
         champ.setOnEditorActionListener((v, action, touche) -> {
-            boolean valider = action == EditorInfo.IME_ACTION_GO
-                    || touche != null && touche.getKeyCode() == KeyEvent.KEYCODE_ENTER && touche.getAction() == KeyEvent.ACTION_DOWN;
-            if (valider) enregistrer();
-            return valider;
+            // Un vrai clavier annonce Entrée deux fois, appui puis relâche : on n'enregistre qu'au premier, sans perdre le champ.
+            boolean entree = touche != null && touche.getKeyCode() == KeyEvent.KEYCODE_ENTER;
+            if (action == EditorInfo.IME_ACTION_GO && !entree || entree && touche.getAction() == KeyEvent.ACTION_DOWN) enregistrer();
+            return action == EditorInfo.IME_ACTION_GO || entree;
         });
         second.setOnClickListener(v -> demanderAdresse());
         laisserLesBarres();
@@ -140,6 +140,7 @@ public final class Accueil extends Activity {
         Adresse lue = Adresse.lire(champ.getText().toString());
         if (lue == null) {
             texte.setText(R.string.adresse_refusee);
+            champ.requestFocus();
             return;
         }
         adresse = lue;
